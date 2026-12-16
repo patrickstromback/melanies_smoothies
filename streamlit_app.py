@@ -2,9 +2,9 @@
 # Import python packages
 import streamlit as st
 # from snowflake.snowpark.context import get_active_session 
-import as os
-import as sys
-import pandas as pd
+import os
+import sys
+import pandas pd
 #import requests
 from snowflake.snowpark.functions import col
 
