@@ -5,7 +5,7 @@ import streamlit as st
 import os
 import sys
 import pandas pd
-#import requests
+import requests
 from snowflake.snowpark.functions import col
 
 #st.write(sys.version)
