@@ -43,13 +43,8 @@ if ingredients_list:
     for fruit_choosen in ingredients_list:
         Ingredients_string += fruit_choosen + ' '
 
-    #st.write() to be removed
-
     my_insert_stmt = """ insert into smoothies.public.orders(ingredients, Name_on_order)
      values ('""" + Ingredients_string + """','""" + name_on_order + """')"""
-
-    #st.write(my_insert_stmt)
-    #st.stop    
     time_to_insert = st.button('Submit order')
     
     if time_to_insert:
@@ -57,6 +52,7 @@ if ingredients_list:
         st.success('Your Smoothie ' + name_on_order + ' is ordered!', icon="✅")
 
 #import requests  
+st-write(requests.__version__)
 #smoothiefroot_response = requests.get("[https://my.smoothiefroot.com/api/fruit/watermelon](https://my.smoothiefroot.com/api/fruit/watermelon)")  
 #st.text(smoothiefroot_response)
 #sf_df = st.dataframe(data = smoothiefroot_response.json(), use_container_width=True)
