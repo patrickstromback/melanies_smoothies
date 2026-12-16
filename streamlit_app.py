@@ -61,8 +61,5 @@ if ingredients_list:
         session.sql(my_insert_stmt).collect()
         st.success('Your Smoothie ' + name_on_order + ' is ordered!', icon="✅")
   
-#smoothiefroot_response = requests.get("https://www.smoothiefroot.com/api/fruit/orange")
-#Felaktig jävla exempelkod
-#smoothiefroot_response = requests.get("[https://my.smoothiefroot.com/api/fruit/watermelon](https://my.smoothiefroot.com/api/fruit/watermelon)")  
-#st.text(smoothiefroot_response.json())
-#sf_df = st.dataframe(data = smoothiefroot_response.json(), use_container_width=True)
+smoothiefroot_response = requests.get("https://www.smoothiefroot.com/api/fruit/all")
+sf_df = st.dataframe(data = smoothiefroot_response.json(), use_container_width=True)
