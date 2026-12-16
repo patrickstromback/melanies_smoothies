@@ -48,7 +48,7 @@ if ingredients_list:
     for fruit_choosen in ingredients_list:
         Ingredients_string += fruit_choosen + ' '
         
-        search_on=pd_df.loc[pd_df['FRUIT_NAME'] == fruit_chosen, 'SEARCH_ON'].iloc[0]
+        search_on=pd_df.loc[pd_df['FRUIT_NAME'] == fruit_choosen, 'SEARCH_ON'].iloc[0]
         st.write('The search value for ', fruit_chosen,' is ', search_on, '.')
       
         smoothiefroot_response = requests.get("https://www.smoothiefroot.com/api/fruit/" + fruit_choosen)
