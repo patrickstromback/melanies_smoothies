@@ -2,17 +2,18 @@
 # Import python packages
 import streamlit as st
 # from snowflake.snowpark.context import get_active_session 
-import os
-import sys
+import as os
+import as sys
+import pandas as pd
 #import requests
 from snowflake.snowpark.functions import col
 
-st.write(sys.version)
-try:
-  import requests
-  st.success(f"Requests installed: {requests.__version__}")
-except ImportError as e:
-  st.error(str(e))
+#st.write(sys.version)
+#try:
+#  import requests
+#  st.success(f"Requests installed: {requests.__version__}")
+#except ImportError as e:
+#  st.error(str(e))
 
 # Write directly to the app
 st.title(f":cup_with_straw: Customize Your Smoothie :cup_with_straw: ")
@@ -28,7 +29,9 @@ cnx = st.connection("snowflake")
 session = cnx.session()
 
 my_dataframe = session.table("smoothies.public.fruit_options").select(col('FRUIT_NAME'), col('SEARCH_ON'))
-st.dataframe(data=my_dataframe, use_container_width=True)
+#st.dataframe(data=my_dataframe, use_container_width=True)
+pd_df = my_dataframe.to_pandas()
+st.dataframe(pd_df)
 st.stop
 
 ingredients_list = st.multiselect(
