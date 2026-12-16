@@ -6,6 +6,13 @@ import os
 import requests
 from snowflake.snowpark.functions import col
 
+st.write(sys.version)
+try:
+  import requests
+  st.success(f"Requests installed: {requests.__version__}")
+except ImportError as e:
+  st.error(str(e))
+
 # Write directly to the app
 st.title(f":cup_with_straw: Customize Your Smoothie :cup_with_straw: ")
 st.write(
@@ -52,7 +59,7 @@ if ingredients_list:
         st.success('Your Smoothie ' + name_on_order + ' is ordered!', icon="✅")
 
 #import requests  
-st-write(requests.__version__)
+#st-write(requests.__version__)
 #smoothiefroot_response = requests.get("[https://my.smoothiefroot.com/api/fruit/watermelon](https://my.smoothiefroot.com/api/fruit/watermelon)")  
 #st.text(smoothiefroot_response)
 #sf_df = st.dataframe(data = smoothiefroot_response.json(), use_container_width=True)
