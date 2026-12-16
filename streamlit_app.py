@@ -50,6 +50,8 @@ if ingredients_list:
 
     for fruit_choosen in ingredients_list:
         Ingredients_string += fruit_choosen + ' '
+        smoothiefroot_response = requests.get("https://www.smoothiefroot.com/api/fruit/orange")
+        sf_df = st.dataframe(data = smoothiefroot_response.json(), use_container_width=True)
 
     my_insert_stmt = """ insert into smoothies.public.orders(ingredients, Name_on_order)
      values ('""" + Ingredients_string + """','""" + name_on_order + """')"""
@@ -59,8 +61,8 @@ if ingredients_list:
         session.sql(my_insert_stmt).collect()
         st.success('Your Smoothie ' + name_on_order + ' is ordered!', icon="✅")
   
-smoothiefroot_response = requests.get("https://www.smoothiefroot.com/api/fruit/orange")
+#smoothiefroot_response = requests.get("https://www.smoothiefroot.com/api/fruit/orange")
 #Felaktig jävla exempelkod
 #smoothiefroot_response = requests.get("[https://my.smoothiefroot.com/api/fruit/watermelon](https://my.smoothiefroot.com/api/fruit/watermelon)")  
 #st.text(smoothiefroot_response.json())
-sf_df = st.dataframe(data = smoothiefroot_response.json(), use_container_width=True)
+#sf_df = st.dataframe(data = smoothiefroot_response.json(), use_container_width=True)
